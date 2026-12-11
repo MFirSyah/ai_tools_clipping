@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Klip — Islamic AI Clipping Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101714',
+        'surface-low': '#151F1B',
+        'surface-container': '#1B2721',
+        'surface-elevated': '#202E27',
+        'on-surface': '#F1F5F2',
+        'on-surface-muted': '#9AA9A1',
+        'border': '#2B3A32',
+        'border-strong': '#3F4943',
+        'primary': '#237A59',
+        'on-primary': '#F1F5F2',
+        'primary-hover': '#318563',
+        'secondary': '#164E3A',
+        'on-secondary': '#F1F5F2',
+        'gold': '#C3A66B',
+        'on-gold': '#101714',
+        'gold-subtle': '#261A00',
+        'on-gold-subtle': '#E2C385',
+        'success': '#237A59',
+        'on-success': '#F1F5F2',
+        'warning': '#C3A66B',
+        'on-warning': '#101714',
+        'error': '#93000A',
+        'on-error': '#FFDAD6',
+        'error-text': '#FF897D',
+        'info': '#18503C',
+        'on-info': '#B6EFD3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-lg': ['26px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['20px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-[236px] shrink-0 bg-surface-low border-r border-border flex flex-col justify-between min-h-[1024px] select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[52px] px-md flex items-center justify-between border-b border-border">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[18px]">movie_filter</span></div>
+            <div class="flex flex-col"><span class="font-label text-label-md text-on-surface leading-none">Islamic AI Studio</span><span class="font-mono text-mono-sm text-on-surface-muted leading-none mt-xs">v2.4 Lokal</span></div>
+          </div>
+        </div>
+        <nav aria-label="Navigasi Utama" class="p-sm flex flex-col gap-md">
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">WORKSPACE</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-md">Dashboard</span></a></li>
+              <li><a href="../project-manager/ProjectManager.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-label text-label-md">Proyek</span></a></li>
+              <li><a href="../new-project/NewProjectWizard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">add_circle</span><span class="font-label text-label-md">Proyek Baru</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html#assets" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-label text-label-md">Pustaka Aset</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">PRODUKSI</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px]">manufacturing</span><span class="font-label text-label-md">Antrean Render</span></span><span class="px-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">2</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-gold uppercase tracking-wider">PROJECT WORKSPACE</p>
+            <div class="mx-sm mb-xs px-sm py-xs rounded bg-surface-container border border-border"><p class="font-label text-label-sm text-on-surface truncate">Tadabbur Al-Kahfi — Bag. 2</p></div>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">overview</span><span class="font-label text-label-md">Ringkasan</span></a></li>
+              <li><a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-label text-label-md">Sumber &amp; Analisis</span></a></li>
+              <li><a href="../clip-manager/ClipManager.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span class="font-label text-label-md">Manajer Klip</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html" class="flex items-center gap-sm px-sm py-xs rounded bg-secondary text-on-secondary"><span class="material-symbols-outlined text-[18px] text-gold">movie_edit</span><span class="font-label text-label-md">Editor Klip</span></a></li>
+              <li><a href="../dalil-review/DalilReview.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-label text-label-md">Tinjau Dalil</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span class="font-label text-label-md">Studio Visual</span></a></li>
+              <li><a href="#subtitle" onclick="switchTool(&#39;subtitle&#39;)" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">subtitles</span><span class="font-label text-label-md">Editor Subtitel</span></a></li>
+              <li><a href="#audio" onclick="switchTool(&#39;audio&#39;)" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-label text-label-md">Studio Audio</span></a></li>
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">publish</span><span class="font-label text-label-md">Ekspor</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">SISTEM</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../settings/Settings.html#models" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">memory</span><span class="font-label text-label-md">Model AI</span></a></li>
+              <li><a href="../settings/Settings.html#api" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">api</span><span class="font-label text-label-md">Manajemen API</span></a></li>
+              <li><a href="../settings/Settings.html#storage" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">hard_drive</span><span class="font-label text-label-md">Penyimpanan</span></a></li>
+              <li><a href="../settings/Settings.html#system" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-label text-label-md">Monitor Sistem</span></a></li>
+              <li><a href="../settings/Settings.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-label text-label-md">Pengaturan</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Editor Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Editor Toolbar -->
+      <header class="h-[52px] shrink-0 bg-surface-low border-b border-border px-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md min-w-0">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface truncate">Klip #01 — Keteguhan Pemuda Ashabul Kahfi</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">1080×1920 • 30 FPS • H.264 • 00:01:08</span>
+          </div>
+          <div class="flex items-center gap-xs pl-md border-l border-border">
+            <button type="button" title="Undo (Ctrl+Z)" aria-label="Undo" class="p-xs rounded bg-surface-container border border-border text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">undo</span></button>
+            <button type="button" title="Redo (Ctrl+Y)" aria-label="Redo" class="p-xs rounded bg-surface-container border border-border text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">redo</span></button>
+            <button type="button" class="px-sm py-xs rounded bg-surface-container border border-border text-on-surface hover:border-border-strong font-label text-label-sm">Simpan</button>
+          </div>
+        </div>
+
+        <!-- Basic / Advanced / Manual Switch -->
+        <div class="inline-flex items-center gap-xs bg-surface-container p-xs rounded border border-border">
+          <button type="button" onclick="setEditorMode(&#39;basic&#39;)" id="modeBasic" class="px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">Basic</button>
+          <button type="button" onclick="setEditorMode(&#39;advanced&#39;)" id="modeAdv" class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm">Advanced</button>
+          <button type="button" onclick="setEditorMode(&#39;manual&#39;)" id="modeMan" class="px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">Manual</button>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface-elevated border border-border text-on-surface hover:border-border-strong font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]">play_circle</span>
+            <span>Pratinjau</span>
+          </button>
+          <a href="../render-queue/RenderQueue.html" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]">manufacturing</span>
+            <span>Render</span>
+          </a>
+          <a href="../render-queue/RenderQueue.html" class="inline-flex items-center gap-xs px-md py-xs rounded bg-gold text-on-gold font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]">publish</span>
+            <span>Ekspor</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Middle Row: Left Tool Rail + Center 9:16 Program Monitor + Right 7-Tab Context Inspector -->
+      <div class="flex-1 grid grid-cols-12 min-h-[500px]">
+        <!-- Left Tool Rail -->
+        <div class="col-span-2 bg-surface-low border-r border-border p-sm flex flex-col justify-between">
+          <div class="flex flex-col gap-xs">
+            <p class="px-sm py-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Alat Studio</p>
+            <button type="button" onclick="switchTool(&#39;opening&#39;)" id="tool-opening" class="tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left">
+              <span class="material-symbols-outlined text-[18px]">style</span>
+              <span class="font-label text-label-md">Kartu Pembuka</span>
+            </button>
+            <button type="button" onclick="switchTool(&#39;framing&#39;)" id="tool-framing" class="tool-btn flex items-center gap-sm px-sm py-xs rounded bg-secondary text-on-secondary text-left">
+              <span class="material-symbols-outlined text-[18px] text-gold">crop_free</span>
+              <span class="font-label text-label-md">Framing</span>
+            </button>
+            <button type="button" onclick="switchTool(&#39;speakers&#39;)" id="tool-speakers" class="tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left">
+              <span class="material-symbols-outlined text-[18px]">group</span>
+              <span class="font-label text-label-md">Pembicara</span>
+            </button>
+            <button type="button" onclick="switchTool(&#39;subtitle&#39;)" id="tool-subtitle" class="tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left">
+              <span class="material-symbols-outlined text-[18px]">subtitles</span>
+              <span class="font-label text-label-md">Subtitel</span>
+            </button>
+            <button type="button" onclick="switchTool(&#39;dalil&#39;)" id="tool-dalil" class="tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left">
+              <span class="material-symbols-outlined text-[18px]">menu_book</span>
+              <span class="font-label text-label-md">Dalil</span>
+            </button>
+            <button type="button" onclick="switchTool(&#39;visual&#39;)" id="tool-visual" class="tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left">
+              <span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span>
+              <span class="font-label text-label-md">Visual</span>
+            </button>
+            <button type="button" onclick="switchTool(&#39;audio&#39;)" id="tool-audio" class="tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left">
+              <span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+              <span class="font-label text-label-md">Audio</span>
+            </button>
+          </div>
+
+          <!-- Quick Mode Status -->
+          <div class="p-sm rounded bg-surface-container border border-border flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">Mode Aktif</span>
+            <span id="modeBadge" class="font-mono text-mono-sm text-gold">Advanced • Keyframe</span>
+          </div>
+        </div>
+
+        <!-- Center 9:16 Vertical Program Monitor -->
+        <div class="col-span-6 bg-surface flex flex-col items-center justify-between p-md border-r border-border">
+          <div class="w-full flex items-center justify-between text-on-surface-muted">
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-sm text-on-surface">9:16 Vertikal</span>
+              <span class="font-mono text-mono-sm">• 1080×1920</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="px-xs py-xs rounded bg-info border border-border font-label text-label-sm text-on-info">Safe Margin Aktif</span>
+              <span class="px-xs py-xs rounded bg-surface-container border border-border font-mono text-mono-sm text-gold">75%</span>
+            </div>
+          </div>
+
+          <!-- 9:16 Composition Canvas -->
+          <div class="relative w-[240px] h-[426px] rounded-md overflow-hidden border-2 border-border-strong bg-surface-low my-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnwRHCRmSO6V5sCuHuCeiuiI58p1fxZrG2tcTNUmZ_KG75IKTiFGfX6Dk2tuAJKlKF_UAW1DMprKJBMItvG2y9F66iLw76qLsYiS6KYRq3ejXM8O5n85_CqC__wjjh9yBd6h6ErCaiMSLvtbEVtIyxTFsYcPGxLWA16_oe_pzzaMlWi5EWAV5Khf3jqconRKxoQyLg2kZm9Zuod6bPRNDtIO8acNCOguguyTdL-ZpplxCg6mR2aCcJyey7iaTRsA" alt="Pratinjau Komposisi Vertikal 9:16" class="w-full h-full object-cover">
+            <!-- Safe Margin Guides (Top/Bottom/Side) -->
+            <div class="absolute inset-x-md top-xl bottom-2xl border border-dashed border-gold/70 pointer-events-none"></div>
+            <!-- Face Lock Tracking Box -->
+            <div class="absolute top-12 left-16 w-28 h-32 border border-primary rounded-sm pointer-events-none">
+              <span class="px-xs bg-surface/90 text-on-info font-mono text-mono-sm border-b border-r border-primary">Face Lock</span>
+            </div>
+            <!-- Live Word-by-Word Subtitle Preview -->
+            <div class="absolute bottom-14 inset-x-md text-center bg-surface/85 rounded px-sm py-xs border border-border">
+              <p class="font-headline text-title-md text-on-surface leading-snug">
+                &#34;...menjaga <span class="text-gold font-bold">keimanan</span> saat lingkungan menekan.&#34;
+              </p>
+            </div>
+          </div>
+
+          <!-- Transport & Timecode Bar -->
+          <div class="w-full flex items-center justify-between bg-surface-container border border-border rounded px-md py-xs">
+            <div class="flex items-center gap-sm">
+              <button type="button" aria-label="Frame Sebelumnya" class="text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">skip_previous</span></button>
+              <button type="button" aria-label="Mundur 5 detik" class="text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">replay_5</span></button>
+              <button type="button" aria-label="Putar atau Jeda" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">play_arrow</span></button>
+              <button type="button" aria-label="Maju 5 detik" class="text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">forward_5</span></button>
+              <button type="button" aria-label="Frame Berikutnya" class="text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">skip_next</span></button>
+            </div>
+            <span class="font-mono text-mono-sm text-gold tabular-nums">00:00:24:12 / 00:01:08:00</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">1.0× • 30fps</span>
+          </div>
+        </div>
+
+        <!-- Right Context-Sensitive Inspector with 7 Tabs -->
+        <aside class="col-span-4 bg-surface-container flex flex-col overflow-hidden">
+          <!-- 7-Tab Bar -->
+          <div role="tablist" aria-label="Tab Inspektor" class="grid grid-cols-7 bg-surface-low border-b border-border shrink-0">
+            <button type="button" onclick="switchTool(&#39;opening&#39;)" id="itab-opening" class="itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate">Pembuka</button>
+            <button type="button" onclick="switchTool(&#39;framing&#39;)" id="itab-framing" class="itab py-sm px-xs text-center border-b-2 border-primary text-on-surface font-label text-label-sm truncate">Framing</button>
+            <button type="button" onclick="switchTool(&#39;speakers&#39;)" id="itab-speakers" class="itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate">Speaker</button>
+            <button type="button" onclick="switchTool(&#39;subtitle&#39;)" id="itab-subtitle" class="itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate">Subtitel</button>
+            <button type="button" onclick="switchTool(&#39;dalil&#39;)" id="itab-dalil" class="itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate">Dalil</button>
+            <button type="button" onclick="switchTool(&#39;visual&#39;)" id="itab-visual" class="itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate">Visual</button>
+            <button type="button" onclick="switchTool(&#39;audio&#39;)" id="itab-audio" class="itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate">Audio</button>
+          </div>
+
+          <div class="p-md flex-1 overflow-y-auto">
+            <!-- TAB 0: KARTU PEMBUKA (OPENING CARD) -->
+            <div id="insp-opening" class="insp-panel hidden flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Editor Kartu Pembuka</h2>
+                <a href="../clip-manager/ClipManager.html#opening-card-gallery" class="font-label text-label-sm text-gold hover:underline">Galeri 20 Desain →</a>
+              </div>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Template Editorial Aktif</span>
+                <select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                  <option>#01 • Mihrab Emas Klasik (Dipakai 1/2)</option>
+                  <option>#02 • Kubah Geometris (Dipakai 2/2)</option>
+                  <option>#03 • Manuskrip Cahaya (Dipakai 0/2)</option>
+                  <option>#06 • Kaligrafi Editorial (Dipakai 0/2)</option>
+                  <option>#14 • Tafsir Ayat (Dipakai 0/2)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Teks Judul Pembuka</span>
+                <input type="text" value="Keteguhan Pemuda di Tengah Tekanan Zaman" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+              </label>
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-muted">Tipografi Judul</span>
+                  <select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                    <option>Editorial Serif</option>
+                    <option>Inter Bold</option>
+                    <option>Amiri + Sans</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-muted">Latar Belakang</span>
+                  <select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                    <option>Emerald Gelap</option>
+                    <option>Arsitektur Bersejarah</option>
+                    <option>Manuskrip Cahaya</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-muted">Animasi Masuk</span>
+                  <select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                    <option>Fade Up Emas</option>
+                    <option>Reveal Kaligrafi</option>
+                    <option>Light Sweep</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-muted">Durasi Tampil (dtk)</span>
+                  <input type="number" step="0.5" value="3.5" class="rounded bg-surface-low border border-border px-sm py-xs font-mono text-mono-sm tabular-nums text-on-surface">
+                </label>
+              </div>
+              <div class="p-sm rounded bg-surface-low border border-border flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Narasi Pembuka (TTS)</span>
+                  <input type="checkbox" checked class="rounded bg-surface-container border-border text-primary">
+                </div>
+                <div class="flex items-center gap-xs">
+                  <select aria-label="Suara TTS Pembuka" class="flex-1 rounded bg-surface-container border border-border px-sm py-xs text-body-sm text-on-surface">
+                    <option>Sarah (ID • Tenang)</option>
+                    <option>Ahmad (ID • Tegas)</option>
+                  </select>
+                  <button type="button" class="px-sm py-xs rounded bg-surface-elevated border border-gold text-gold font-label text-label-sm">Putar Suara</button>
+                </div>
+              </div>
+            </div>
+            <!-- TAB 1: FRAMING -->
+            <div id="insp-framing" class="insp-panel flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Kontrol Face Crop &amp; Framing</h2>
+                <button type="button" class="font-label text-label-sm text-gold hover:underline">Reset</button>
+              </div>
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Posisi X (px)</span><input type="number" value="0" class="rounded bg-surface-low border border-border px-sm py-xs font-mono text-mono-sm tabular-nums"></label>
+                <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Posisi Y (px)</span><input type="number" value="-14" class="rounded bg-surface-low border border-border px-sm py-xs font-mono text-mono-sm tabular-nums"></label>
+              </div>
+              <label class="flex flex-col gap-xs">
+                <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-muted">Zoom Kamera</span><span class="font-mono text-mono-sm text-on-surface tabular-nums">118%</span></div>
+                <input type="range" min="100" max="200" value="118" class="accent-primary">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Preset Safe Margin Platform</span>
+                <select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm">
+                  <option>Universal 9:16 (Reels / Shorts / TikTok)</option>
+                  <option>YouTube Shorts Ketat</option>
+                  <option>Instagram Reels Aman</option>
+                </select>
+              </label>
+              <div class="flex flex-col gap-xs pt-xs border-t border-border">
+                <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Kunci Wajah (Face Lock)</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+                <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Face-Safe Crop</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+                <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Tampilkan Panduan Safe Margin</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+                <div class="flex items-center justify-between pt-xs"><span class="text-body-sm text-on-surface">Crop Smoothing</span><span class="font-mono text-mono-sm text-gold">Sedang (0.4s)</span></div>
+              </div>
+            </div>
+
+            <!-- TAB 2: SPEAKERS -->
+            <div id="insp-speakers" class="insp-panel hidden flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Pelacakan &amp; Tata Letak Pembicara</h2>
+                <span class="font-mono text-mono-sm text-gold">2 Terdeteksi</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Pelacakan Pembicara Aktif</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+                <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Perpindahan Kamera Otomatis</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+              </div>
+              <div class="flex flex-col gap-sm pt-xs border-t border-border">
+                <span class="font-label text-label-sm text-on-surface-muted">Preset Tata Letak Pembicara (9:16)</span>
+                <div class="grid grid-cols-4 gap-xs">
+                  <button type="button" class="p-sm rounded bg-surface-elevated border border-primary flex flex-col items-center gap-xs">
+                    <div class="w-6 h-9 border border-primary rounded-sm bg-secondary"></div>
+                    <span class="font-label text-label-sm">1 Org</span>
+                  </button>
+                  <button type="button" class="p-sm rounded bg-surface-low border border-border hover:border-border-strong flex flex-col items-center gap-xs">
+                    <div class="w-6 h-9 flex flex-col gap-0.5"><div class="flex-1 bg-surface-elevated border border-border"></div><div class="flex-1 bg-surface-elevated border border-border"></div></div>
+                    <span class="font-label text-label-sm">2 Org</span>
+                  </button>
+                  <button type="button" class="p-sm rounded bg-surface-low border border-border hover:border-border-strong flex flex-col items-center gap-xs">
+                    <div class="w-6 h-9 flex flex-col gap-0.5"><div class="flex-1 grid grid-cols-2 gap-0.5"><div class="bg-surface-elevated"></div><div class="bg-surface-elevated"></div></div><div class="flex-1 bg-surface-elevated"></div></div>
+                    <span class="font-label text-label-sm">3 Org</span>
+                  </button>
+                  <button type="button" class="p-sm rounded bg-surface-low border border-border hover:border-border-strong flex flex-col items-center gap-xs">
+                    <div class="w-6 h-9 grid grid-cols-2 grid-rows-2 gap-0.5"><div class="bg-surface-elevated"></div><div class="bg-surface-elevated"></div><div class="bg-surface-elevated"></div><div class="bg-surface-elevated"></div></div>
+                    <span class="font-label text-label-sm">2×2</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: SUBTITLE -->
+            <div id="insp-subtitle" class="insp-panel hidden flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Inspektor Subtitel Kata</h2>
+                <span class="font-label text-label-sm text-on-info">Tersinkron</span>
+              </div>
+              <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Font Subtitel</span><select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm"><option>Inter Bold</option><option>Plus Jakarta Sans</option></select></label>
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Ukuran (px)</span><input type="number" value="44" class="rounded bg-surface-low border border-border px-sm py-xs font-mono text-mono-sm"></label>
+                <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Warna Sorotan</span><select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm"><option>Emas (#C3A66B)</option><option>Emerald (#237A59)</option></select></label>
+              </div>
+              <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Sorot Kata Aktif</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+              <label class="flex items-center justify-between"><span class="text-body-sm text-on-surface">Outline Teks Gelap</span><input type="checkbox" checked class="rounded bg-surface-low border-border text-primary"></label>
+            </div>
+
+            <!-- TAB 4: DALIL -->
+            <div id="insp-dalil" class="insp-panel hidden flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Kartu Dalil Terpasang</h2>
+                <a href="../dalil-review/DalilReview.html" class="font-label text-label-sm text-gold hover:underline">Tinjau Dalil →</a>
+              </div>
+              <div class="p-md rounded bg-surface-low border border-gold flex flex-col gap-xs">
+                <div class="flex justify-between"><span class="font-label text-label-sm text-gold">Kartu Al-Qur&#39;an</span><span class="px-xs rounded bg-success text-on-success font-label text-label-sm">Terverifikasi</span></div>
+                <p class="font-arabic text-arabic-md text-on-surface text-right" dir="rtl">[نَصُّ الآيَةِ الكَرِيمَةِ مِنَ المُصْحَفِ المُوَثَّقِ]</p>
+                <p class="text-body-sm text-on-surface-muted">[Terjemahan &amp; nomor ayat dimuat dari basis data resmi]</p>
+              </div>
+              <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Durasi Tampil (dtk)</span><input type="number" value="8" class="rounded bg-surface-low border border-border px-sm py-xs font-mono text-mono-sm"></label>
+            </div>
+
+            <!-- TAB 5: VISUAL -->
+            <div id="insp-visual" class="insp-panel hidden flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Ilustrasi &amp; Transisi Visual</h2>
+                <a href="../visual-studio/VisualStudio.html" class="font-label text-label-sm text-gold hover:underline">Studio Visual →</a>
+              </div>
+              <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Adegan B-Roll Aktif</span><select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm"><option>Gurun &amp; Cahaya Senja (Simbolik)</option><option>Manuskrip Ilmu Klasik</option></select></label>
+              <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Gaya Transisi</span><select class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm"><option>Cross Dissolve 0.4s</option><option>Light Sweep</option></select></label>
+            </div>
+
+            <!-- TAB 6: AUDIO -->
+            <div id="insp-audio" class="insp-panel hidden flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border pb-xs">
+                <h2 class="font-title text-title-md text-on-surface">Studio Mixing Audio</h2>
+                <span class="font-mono text-mono-sm text-on-surface-muted">-14 LUFS</span>
+              </div>
+              <label class="flex flex-col gap-xs"><div class="flex justify-between"><span class="text-body-sm">Suara Sumber Kajian</span><span class="font-mono text-mono-sm">0 dB</span></div><input type="range" min="-30" max="6" value="0" class="accent-primary"></label>
+              <label class="flex flex-col gap-xs"><div class="flex justify-between"><span class="text-body-sm">Voice-Over (Sarah TTS)</span><span class="font-mono text-mono-sm">+2 dB</span></div><input type="range" min="-30" max="6" value="2" class="accent-primary"></label>
+              <label class="flex flex-col gap-xs"><div class="flex justify-between"><span class="text-body-sm">Musik Latar Ambien</span><span class="font-mono text-mono-sm">-22 dB</span></div><input type="range" min="-40" max="0" value="-22" class="accent-gold"></label>
+              <label class="flex flex-col gap-xs"><div class="flex justify-between"><span class="text-body-sm">Volume SFX Transisi</span><span class="font-mono text-mono-sm">-12 dB</span></div><input type="range" min="-40" max="0" value="-12" class="accent-primary"></label>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Multi-Track Timeline (8 Separate Tracks) -->
+      <section aria-label="Timeline Multi-Track" class="bg-surface-low border-t border-border p-sm flex flex-col gap-xs">
+        <div class="flex items-center justify-between px-sm pb-xs border-b border-border">
+          <div class="flex items-center gap-md">
+            <span class="font-label text-label-sm text-on-surface">Timeline Multi-Track (8 Trek)</span>
+            <span class="font-mono text-mono-sm text-gold tabular-nums">Playhead: 00:24:12</span>
+          </div>
+          <div class="flex items-center gap-lg font-mono text-mono-sm text-on-surface-muted tabular-nums">
+            <span>00:00</span><span>00:15</span><span class="text-gold">00:30</span><span>00:45</span><span>01:00</span><span>01:08</span>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col gap-xs overflow-x-auto">
+          <!-- Gold Playhead -->
+          <div class="absolute top-0 bottom-0 left-[38%] w-0.5 bg-gold z-10 pointer-events-none"></div>
+
+          <!-- 1. Video Sumber -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">V1 • Video Sumber</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center px-xs">
+              <div class="w-full h-4 rounded-sm bg-secondary border border-primary/50 px-xs font-mono text-mono-sm text-on-secondary truncate">Al-Kahfi_Bag2_Master.mp4</div>
+            </div>
+          </div>
+          <!-- 2. Pembicara -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">V2 • Pembicara 9:16</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center gap-xs px-xs">
+              <div class="w-[65%] h-4 rounded-sm bg-primary px-xs font-mono text-mono-sm text-on-primary truncate">SPK-01 Face Lock</div>
+              <div class="w-[35%] h-4 rounded-sm bg-primary px-xs font-mono text-mono-sm text-on-primary truncate">SPK-01 Close-up</div>
+            </div>
+          </div>
+          <!-- 3. Ilustrasi Visual -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">V3 • Ilustrasi Visual</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center px-xs">
+              <div class="ml-[45%] w-[25%] h-4 rounded-sm bg-info border border-primary px-xs font-mono text-mono-sm text-on-info truncate">Gurun &amp; Cahaya (3D)</div>
+            </div>
+          </div>
+          <!-- 4. Tampilan Dalil -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-gold truncate">V4 • Tampilan Dalil</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center px-xs">
+              <div class="ml-[28%] w-[18%] h-4 rounded-sm bg-gold text-on-gold px-xs font-mono text-mono-sm truncate">Kartu Ayat (Terverifikasi)</div>
+            </div>
+          </div>
+          <!-- 5. Subtitel Kata -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">T1 • Subtitel Kata</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center px-xs">
+              <div class="w-[95%] h-4 rounded-sm bg-surface-elevated border border-border-strong px-xs font-mono text-mono-sm text-on-surface truncate">Segmen Kata #1 — #48 (Tersinkron)</div>
+            </div>
+          </div>
+          <!-- 6. Suara & Narasi -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">A1 • Suara &amp; Narasi</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center gap-xs px-xs">
+              <div class="w-[14%] h-4 rounded-sm bg-secondary px-xs font-mono text-mono-sm text-on-secondary truncate">Sarah TTS</div>
+              <div class="w-[82%] h-4 rounded-sm bg-surface-elevated border border-border px-xs font-mono text-mono-sm text-on-surface truncate">Vokal Kajian (0 dB)</div>
+            </div>
+          </div>
+          <!-- 7. Musik Latar -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">A2 • Musik Latar</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center px-xs">
+              <div class="w-[92%] h-4 rounded-sm bg-surface-elevated border border-border px-xs font-mono text-mono-sm text-on-surface-muted truncate">Ambien_Tenang.wav (-22 dB)</div>
+            </div>
+          </div>
+          <!-- 8. Efek Suara (SFX) -->
+          <div class="flex items-center gap-sm h-6">
+            <span class="w-36 shrink-0 px-xs font-label text-label-sm text-on-surface-muted truncate">A3 • SFX</span>
+            <div class="flex-1 h-full bg-surface-container rounded border border-border flex items-center gap-lg px-xs">
+              <div class="ml-[27%] w-[6%] h-4 rounded-sm bg-gold-subtle border border-gold px-xs font-mono text-mono-sm text-on-gold-subtle truncate">Chime</div>
+              <div class="ml-[16%] w-[6%] h-4 rounded-sm bg-gold-subtle border border-gold px-xs font-mono text-mono-sm text-on-gold-subtle truncate">Whoosh</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function switchTool(tool) {
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.className = 'tool-btn flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface text-left';
+      });
+      const activeBtn = document.getElementById('tool-' + tool);
+      if (activeBtn) {
+        activeBtn.className = 'tool-btn flex items-center gap-sm px-sm py-xs rounded bg-secondary text-on-secondary text-left';
+      }
+      document.querySelectorAll('.itab').forEach(t => {
+        t.className = 'itab py-sm px-xs text-center border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm truncate';
+      });
+      const activeTab = document.getElementById('itab-' + tool);
+      if (activeTab) {
+        activeTab.className = 'itab py-sm px-xs text-center border-b-2 border-primary text-on-surface font-label text-label-sm truncate';
+      }
+      document.querySelectorAll('.insp-panel').forEach(p => { p.classList.add('hidden'); p.classList.remove('flex'); });
+      const target = document.getElementById('insp-' + tool);
+      if (target) { target.classList.remove('hidden'); target.classList.add('flex'); }
+    }
+    function setEditorMode(mode) {
+      ['modeBasic', 'modeAdv', 'modeMan'].forEach(id => {
+        document.getElementById(id).className = 'px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm';
+      });
+      const map = { basic: 'modeBasic', advanced: 'modeAdv', manual: 'modeMan' };
+      const labels = { basic: 'Basic • Otomatis', advanced: 'Advanced • Keyframe', manual: 'Manual • Presisi' };
+      document.getElementById(map[mode]).className = 'px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm';
+      document.getElementById('modeBadge').textContent = labels[mode];
+    }
+  </script>
+
+
+</body></html>

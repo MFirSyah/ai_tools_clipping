@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Visual — Islamic AI Clipping Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101714',
+        'surface-low': '#151F1B',
+        'surface-container': '#1B2721',
+        'surface-elevated': '#202E27',
+        'on-surface': '#F1F5F2',
+        'on-surface-muted': '#9AA9A1',
+        'border': '#2B3A32',
+        'border-strong': '#3F4943',
+        'primary': '#237A59',
+        'on-primary': '#F1F5F2',
+        'primary-hover': '#318563',
+        'secondary': '#164E3A',
+        'on-secondary': '#F1F5F2',
+        'gold': '#C3A66B',
+        'on-gold': '#101714',
+        'gold-subtle': '#261A00',
+        'on-gold-subtle': '#E2C385',
+        'success': '#237A59',
+        'on-success': '#F1F5F2',
+        'warning': '#C3A66B',
+        'on-warning': '#101714',
+        'error': '#93000A',
+        'on-error': '#FFDAD6',
+        'error-text': '#FF897D',
+        'info': '#18503C',
+        'on-info': '#B6EFD3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-lg': ['26px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['20px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-[236px] shrink-0 bg-surface-low border-r border-border flex flex-col justify-between min-h-[1024px] select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[52px] px-md flex items-center justify-between border-b border-border">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[18px]">movie_filter</span></div>
+            <div class="flex flex-col"><span class="font-label text-label-md text-on-surface leading-none">Islamic AI Studio</span><span class="font-mono text-mono-sm text-on-surface-muted leading-none mt-xs">v2.4 Lokal</span></div>
+          </div>
+        </div>
+        <nav aria-label="Navigasi Utama" class="p-sm flex flex-col gap-md">
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">WORKSPACE</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-md">Dashboard</span></a></li>
+              <li><a href="../project-manager/ProjectManager.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-label text-label-md">Proyek</span></a></li>
+              <li><a href="../new-project/NewProjectWizard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">add_circle</span><span class="font-label text-label-md">Proyek Baru</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html#assets" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-label text-label-md">Pustaka Aset</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">PRODUKSI</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px]">manufacturing</span><span class="font-label text-label-md">Antrean Render</span></span><span class="px-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">2</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-gold uppercase tracking-wider">PROJECT WORKSPACE</p>
+            <div class="mx-sm mb-xs px-sm py-xs rounded bg-surface-container border border-border"><p class="font-label text-label-sm text-on-surface truncate">Tadabbur Al-Kahfi — Bag. 2</p></div>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">overview</span><span class="font-label text-label-md">Ringkasan</span></a></li>
+              <li><a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-label text-label-md">Sumber &amp; Analisis</span></a></li>
+              <li><a href="../clip-manager/ClipManager.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span class="font-label text-label-md">Manajer Klip</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">movie_edit</span><span class="font-label text-label-md">Editor Klip</span></a></li>
+              <li><a href="../dalil-review/DalilReview.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-label text-label-md">Tinjau Dalil</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html" class="flex items-center gap-sm px-sm py-xs rounded bg-secondary text-on-secondary"><span class="material-symbols-outlined text-[18px] text-gold">auto_awesome_motion</span><span class="font-label text-label-md">Studio Visual</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html#subtitle" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">subtitles</span><span class="font-label text-label-md">Editor Subtitel</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html#audio" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-label text-label-md">Studio Audio</span></a></li>
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">publish</span><span class="font-label text-label-md">Ekspor</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">SISTEM</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../settings/Settings.html#models" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">memory</span><span class="font-label text-label-md">Model AI</span></a></li>
+              <li><a href="../settings/Settings.html#api" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">api</span><span class="font-label text-label-md">Manajemen API</span></a></li>
+              <li><a href="../settings/Settings.html#storage" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">hard_drive</span><span class="font-label text-label-md">Penyimpanan</span></a></li>
+              <li><a href="../settings/Settings.html#system" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-label text-label-md">Monitor Sistem</span></a></li>
+              <li><a href="../settings/Settings.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-label text-label-md">Pengaturan</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[52px] shrink-0 bg-surface-low border-b border-border px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="font-title text-title-md text-on-surface whitespace-nowrap">Studio Visual &amp; Penceritaan</span>
+          <span class="text-on-surface-muted">/</span>
+          <span class="text-body-sm text-on-surface-muted truncate">Remotion • Three.js • Blender</span>
+        </div>
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="px-sm py-xs rounded bg-surface-container border border-border font-label text-label-sm text-gold whitespace-nowrap">Adab Visual: Simbolik &amp; Tanpa Wajah Nabi</span>
+          <span class="px-sm py-xs rounded bg-info text-on-info font-mono text-mono-sm whitespace-nowrap">Remotion v4 • 30 FPS</span>
+          <a href="../clip-editor/ClipEditor.html" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md whitespace-nowrap">Terapkan ke Editor</a>
+        </div>
+      </header>
+
+      <div class="flex-1 flex flex-col min-h-0">
+        <!-- Upper 3-Pane Studio Workspace -->
+        <div class="flex-1 grid grid-cols-12 min-h-0">
+          <!-- Left: Storyboard Scene List (3 Cols) -->
+          <aside class="col-span-3 bg-surface-low border-r border-border p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-xs mb-xs">
+              <h2 class="font-title text-title-md text-on-surface whitespace-nowrap">Storyboard (4)</h2>
+              <button type="button" class="px-sm py-xs rounded bg-surface-container border border-border hover:border-border-strong font-label text-label-sm text-on-surface whitespace-nowrap shrink-0">+ Adegan</button>
+            </div>
+
+            <button type="button" onclick="selectScene(0)" data-scene-idx="0" class="scene-btn p-sm rounded bg-surface-elevated border border-gold text-left flex gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_oYWEdaGgt8yLppmXNE6aZzH-7vSWXaJpRJ_55cOMd_kbQD62u2dNjXoEfAihmTh2dI3ioAam3l30eHCkQMsK5qtPJJorDbZjZFPl3aBeYpNZXo3iTobm9gN61ytZp2cMhfL0uQ-ume29QvDZBD8S8Uq5md0VIGQm12JRFvP1T7gWOxBnEbwxmrbGLzuJA7FmYsZbr4j2ill8_m-PccAzrceU3R3gdq2FgSmRCFRLrDJD6kh5uB4daxBZhCUW" alt="Perjalanan Gurun" class="w-12 h-20 object-cover rounded shrink-0">
+              <div class="flex flex-col justify-between min-w-0 flex-1">
+                <span class="font-label text-label-md text-on-surface">01 • Perjalanan Gurun</span>
+                <span class="font-mono text-mono-sm text-gold tabular-nums">00:06.5 • Three.js</span>
+                <span class="px-xs rounded bg-success text-on-success font-label text-label-sm w-fit">Disetujui</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectScene(1)" data-scene-idx="1" class="scene-btn p-sm rounded bg-surface-container border border-border hover:border-border-strong text-left flex gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbPgEHYVGk3eXZijcwpylYWnAv2yiSQcnLhNDF6i5H10k08LDcjXTwbmfAwEynHMpGbDDc45tzFA3RzGw1qY9bZiuQJrMWD1mjktkdezRz6aZwoaAS1KOVeFEDyXikNhj00dgMAnz-lV1RPLS21ENTZsnmQ_6zi-DKeVhcsJM-HxpdxKeAmkaZYc4Nxo396BUBPCDWAXtNUV92SpY_7rv67VUx4ONzwVEynOo1mPQ6a73Z508-5wmPEQ0OOy8" alt="Arsitektur Bersejarah" class="w-12 h-20 object-cover rounded shrink-0">
+              <div class="flex flex-col justify-between min-w-0 flex-1">
+                <span class="font-label text-label-md text-on-surface">02 • Arsitektur Bersejarah</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">00:05.0 • Blender 3D</span>
+                <span class="px-xs rounded bg-gold text-on-gold font-label text-label-sm w-fit">Draf</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectScene(2)" data-scene-idx="2" class="scene-btn p-sm rounded bg-surface-container border border-border hover:border-border-strong text-left flex gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpBfKg5Llldag7V-T97YxZ4Waxb9odg3eR9Nw-SeWEIiXhaVXjP9YcG0ZcXp77Ejub444FyJOMQMlOenMrZCq-lGhZ9ggnCs-L1rIuvHr_HvrUlu7UKW06x_bbZ87zkCYixfkzV-EPLPRPbg8nZfCfEoY3XTkEOxdvFMy3JAPdep4wA-xynpM_X823rc4G6ffdrxreBnpunRHyyo8ukg_cacpeYRFC4X7LHmBpwFZvkjxHMXDibq-2GCXdJ1tcz9tR" alt="Manuskrip Klasik" class="w-12 h-20 object-cover rounded shrink-0">
+              <div class="flex flex-col justify-between min-w-0 flex-1">
+                <span class="font-label text-label-md text-on-surface">03 • Manuskrip Ilmu</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">00:04.5 • Remotion 2.5D</span>
+                <span class="px-xs rounded bg-success text-on-success font-label text-label-sm w-fit">Disetujui</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectScene(3)" data-scene-idx="3" class="scene-btn p-sm rounded bg-surface-container border border-border hover:border-border-strong text-left flex gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1PRcOke0B-o6COkA6OEaYXMFNVFPHWhaxKjWlzAxrxgetgSddrifQTttTT_Hx6y_Cxq5hSCoaolgj8vMN4bTFMf5GfDaHwGlOmYEklwXwNFmzhwrGSjKT8hHWkfz9Vozwih9E9QaCGB9NEPJn2WE5qjPrqImfUltAHpQWWjqlnLsNdPYmojN4Rvt_gTv7ZppxymNU03MXwBlfrDLw2Tc4rX_YIvD_h6zvJo3DotgMX005n31tJvLew28" alt="Langit Malam" class="w-12 h-20 object-cover rounded shrink-0">
+              <div class="flex flex-col justify-between min-w-0 flex-1">
+                <span class="font-label text-label-md text-on-surface">04 • Langit Malam Simbolik</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">00:05.5 • Shader GLSL</span>
+                <span class="px-xs rounded bg-gold text-on-gold font-label text-label-sm w-fit">Draf</span>
+              </div>
+            </button>
+
+            <!-- Production Architecture Badge -->
+            <div class="mt-auto bg-surface-container border border-border rounded p-sm flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Arsitektur Render</span>
+              <div class="flex flex-wrap gap-xs">
+                <span class="px-xs py-xs rounded bg-surface-low border border-border font-mono text-mono-sm text-on-surface">Remotion</span>
+                <span class="px-xs py-xs rounded bg-surface-low border border-border font-mono text-mono-sm text-on-surface">Three.js</span>
+                <span class="px-xs py-xs rounded bg-surface-low border border-border font-mono text-mono-sm text-on-surface">Blender</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Center: 9:16 Animation Preview & Transport (5 Cols) -->
+          <div class="col-span-5 bg-surface flex flex-col justify-between p-md border-r border-border">
+            <div class="flex items-center justify-between gap-sm">
+              <div>
+                <span id="sceneTitle" class="font-title text-title-md text-on-surface">Adegan 01: Perjalanan Gurun (Simbolik)</span>
+                <p id="sceneSubtitle" class="font-mono text-mono-sm text-on-surface-muted">Aset: Gurun_Dunes.blend + DebuCahaya.tsx</p>
+              </div>
+              <span class="px-sm py-xs rounded bg-info text-on-info font-mono text-mono-sm tabular-nums shrink-0">9:16 • 30 FPS</span>
+            </div>
+
+            <!-- 9:16 Vertical Animation Canvas -->
+            <div class="flex-1 flex items-center justify-center my-sm">
+              <div class="w-[224px] h-[398px] rounded-md overflow-hidden border border-border-strong bg-surface-low relative">
+                <img id="scenePreviewImg" src="https://lh3.googleusercontent.com/aida/ALJJyrC_oYWEdaGgt8yLppmXNE6aZzH-7vSWXaJpRJ_55cOMd_kbQD62u2dNjXoEfAihmTh2dI3ioAam3l30eHCkQMsK5qtPJJorDbZjZFPl3aBeYpNZXo3iTobm9gN61ytZp2cMhfL0uQ-ume29QvDZBD8S8Uq5md0VIGQm12JRFvP1T7gWOxBnEbwxmrbGLzuJA7FmYsZbr4j2ill8_m-PccAzrceU3R3gdq2FgSmRCFRLrDJD6kh5uB4daxBZhCUW" alt="Pratinjau Adegan Visual" class="w-full h-full object-cover">
+                <div class="absolute inset-2 border border-dashed border-gold/40 rounded pointer-events-none"></div>
+                <div class="absolute top-sm left-sm right-sm flex items-center justify-between">
+                  <span id="previewEngineTag" class="px-xs py-xs rounded bg-surface/85 border border-border font-mono text-mono-sm text-on-surface">Three.js + Remotion</span>
+                  <span id="previewFrameTag" class="px-xs py-xs rounded bg-surface/85 border border-border font-mono text-mono-sm text-gold tabular-nums">F: 0068/0195</span>
+                </div>
+                <div class="absolute bottom-sm inset-x-sm bg-surface/90 border border-border rounded px-sm py-xs text-center">
+                  <span id="previewMotionLabel" class="font-mono text-mono-sm text-gold">Kamera: Dolly In + Debu Volumetrik</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transport Controls Bar -->
+            <div class="bg-surface-container border border-border rounded px-md py-sm flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" aria-label="Adegan sebelumnya" class="p-xs rounded hover:bg-surface-elevated text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">skip_previous</span></button>
+                <button type="button" aria-label="Putar pratinjau animasi" class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]">play_arrow</span></button>
+                <button type="button" aria-label="Adegan berikutnya" class="p-xs rounded hover:bg-surface-elevated text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">skip_next</span></button>
+              </div>
+              <span id="previewTimecode" class="font-mono text-mono-sm text-on-surface tabular-nums">00:02.3 / 00:06.5</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">30 FPS • Preview</span>
+            </div>
+          </div>
+
+          <!-- Right: Scene Inspector (4 Cols) -->
+          <aside class="col-span-4 bg-surface-container p-md flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-border pb-sm">
+              <h2 class="font-title text-title-md text-on-surface">Inspektor Adegan &amp; Aset</h2>
+              <span class="font-mono text-mono-sm text-gold">Properti Aktif</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Tema Lingkungan</span>
+                <select id="inspTheme" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                  <option>Lingkungan Gurun</option>
+                  <option>Arsitektur Bersejarah</option>
+                  <option>Manuskrip Klasik</option>
+                  <option>Langit Malam</option>
+                  <option>Cahaya Spiritual Simbolik</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Durasi Adegan (detik)</span>
+                <input id="inspDuration" type="number" step="0.5" min="1" max="30" value="6.5" class="rounded bg-surface-low border border-border px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Gerakan Kamera</span>
+                <select id="inspCamera" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                  <option>Dolly In Halus</option>
+                  <option>Panning Kiri-Kanan</option>
+                  <option>Orbit 3D Perlahan</option>
+                  <option>Tilt Up Atmosferik</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Gaya Animasi</span>
+                <select id="inspStyle" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                  <option>Remotion 2.5D Parallax</option>
+                  <option>Three.js Real-time Shader</option>
+                  <option>Blender 3D Cycles</option>
+                  <option>Matte Painting + Partikel</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Pencahayaan</span>
+                <select id="inspLighting" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                  <option>Senja Emas Hangat</option>
+                  <option>Lentera Malam</option>
+                  <option>Cahaya Fajar</option>
+                  <option>Volumetric God Rays</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Transisi Masuk</span>
+                <select id="inspTransition" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                  <option>Cross Dissolve 0.4d</option>
+                  <option>Light Sweep</option>
+                  <option>Fade Partikel Emas</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Asset Selection (Remotion / Three.js / Blender) -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-muted">Pilihan Aset (Blender / Three.js / Remotion)</span>
+                <span class="font-mono text-mono-sm text-gold">4 Siap</span>
+              </div>
+              <div class="grid grid-cols-2 gap-xs">
+                <button type="button" onclick="selectAsset(&#39;Gurun_Dunes.blend&#39;, this)" class="asset-btn px-sm py-xs rounded bg-surface-elevated border border-gold text-left flex items-center justify-between gap-xs min-w-0">
+                  <span class="font-mono text-mono-sm text-on-surface truncate">Gurun_Dunes.blend</span>
+                  <span class="font-label text-label-sm text-gold shrink-0">3D</span>
+                </button>
+                <button type="button" onclick="selectAsset(&#39;Kubah_Arch.blend&#39;, this)" class="asset-btn px-sm py-xs rounded bg-surface-low border border-border text-left flex items-center justify-between gap-xs min-w-0">
+                  <span class="font-mono text-mono-sm text-on-surface truncate">Kubah_Arch.blend</span>
+                  <span class="font-label text-label-sm text-on-surface-muted shrink-0">3D</span>
+                </button>
+                <button type="button" onclick="selectAsset(&#39;DebuCahaya.tsx&#39;, this)" class="asset-btn px-sm py-xs rounded bg-surface-low border border-border text-left flex items-center justify-between gap-xs min-w-0">
+                  <span class="font-mono text-mono-sm text-on-surface truncate">DebuCahaya.tsx</span>
+                  <span class="font-label text-label-sm text-on-surface-muted shrink-0">Remotion</span>
+                </button>
+                <button type="button" onclick="selectAsset(&#39;Mushaf_3D.glb&#39;, this)" class="asset-btn px-sm py-xs rounded bg-surface-low border border-border text-left flex items-center justify-between gap-xs min-w-0">
+                  <span class="font-mono text-mono-sm text-on-surface truncate">Mushaf_3D.glb</span>
+                  <span class="font-label text-label-sm text-on-surface-muted shrink-0">Three.js</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Efek Suara (SFX) Adegan</span>
+              <select id="inspSfx" class="rounded bg-surface-low border border-border px-sm py-xs text-body-sm text-on-surface">
+                <option>Angin Gurun Halus (-18 dB)</option>
+                <option>Gema Pelataran Klasik (-20 dB)</option>
+                <option>Gesekan Lembaran Manuskrip (-16 dB)</option>
+                <option>Ambien Malam Tenang (-22 dB)</option>
+              </select>
+            </label>
+
+            <div class="mt-auto pt-sm border-t border-border flex items-center justify-between gap-sm">
+              <button type="button" class="px-md py-xs rounded bg-surface-elevated border border-border hover:border-border-strong text-on-surface font-label text-label-md">Regenerasi Adegan</button>
+              <button type="button" class="px-lg py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Setujui Adegan</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom: Visual Storyboard & Multi-Engine Timeline -->
+        <section class="bg-surface-low border-t border-border px-md py-sm flex flex-col gap-xs shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <span class="font-label text-label-md text-on-surface">Timeline Adegan Visual</span>
+              <span class="font-mono text-mono-sm text-gold tabular-nums">Total: 00:21.5 (4 Adegan • 30 FPS)</span>
+            </div>
+            <div class="flex items-center gap-lg font-mono text-mono-sm text-on-surface-muted tabular-nums">
+              <span>00:00.0</span><span>00:06.5</span><span>00:11.5</span><span>00:16.0</span><span>00:21.5</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs relative">
+            <div class="absolute top-0 bottom-0 left-[22%] w-1 bg-gold z-10 pointer-events-none"></div>
+
+            <!-- Track 1: Storyboard Scenes -->
+            <div class="grid grid-cols-12 items-center gap-sm">
+              <span class="col-span-2 font-mono text-mono-sm text-on-surface">S1 • Adegan Visual</span>
+              <div class="col-span-10 grid grid-cols-12 gap-xs h-7 bg-surface-container border border-border rounded p-xs">
+                <div class="col-span-4 rounded bg-secondary border border-gold px-sm flex items-center justify-between gap-xs min-w-0 font-mono text-mono-sm text-on-secondary"><span class="truncate">01 Gurun</span><span class="shrink-0">00:06.5</span></div>
+                <div class="col-span-3 rounded bg-surface-elevated border border-border px-sm flex items-center justify-between gap-xs min-w-0 font-mono text-mono-sm text-on-surface"><span class="truncate">02 Arsitektur</span><span class="shrink-0">00:05.0</span></div>
+                <div class="col-span-2 rounded bg-surface-elevated border border-border px-sm flex items-center justify-between gap-xs min-w-0 font-mono text-mono-sm text-on-surface"><span class="truncate">03 Manuskrip</span><span class="shrink-0">00:04.5</span></div>
+                <div class="col-span-3 rounded bg-surface-elevated border border-border px-sm flex items-center justify-between gap-xs min-w-0 font-mono text-mono-sm text-on-surface"><span class="truncate">04 Langit Malam</span><span class="shrink-0">00:05.5</span></div>
+              </div>
+            </div>
+
+            <!-- Track 2: 3D & Shader Assets -->
+            <div class="grid grid-cols-12 items-center gap-sm">
+              <span class="col-span-2 font-mono text-mono-sm text-on-surface-muted">3D • Blender / Three.js</span>
+              <div class="col-span-10 grid grid-cols-12 gap-xs h-6 bg-surface-container border border-border rounded p-xs">
+                <div class="col-span-4 rounded bg-info px-sm flex items-center font-mono text-mono-sm text-on-info">Gurun_Dunes.blend + DebuCahaya.tsx</div>
+                <div class="col-span-3 rounded bg-surface-low border border-border px-sm flex items-center font-mono text-mono-sm text-on-surface-muted">Kubah_Arch.blend</div>
+                <div class="col-span-2 rounded bg-surface-low border border-border px-sm flex items-center font-mono text-mono-sm text-on-surface-muted">Mushaf_3D.glb</div>
+                <div class="col-span-3 rounded bg-surface-low border border-border px-sm flex items-center font-mono text-mono-sm text-on-surface-muted">Starfield.glsl</div>
+              </div>
+            </div>
+
+            <!-- Track 3: Transitions & SFX -->
+            <div class="grid grid-cols-12 items-center gap-sm">
+              <span class="col-span-2 font-mono text-mono-sm text-on-surface-muted">FX • Transisi &amp; SFX</span>
+              <div class="col-span-10 grid grid-cols-12 gap-xs h-6 bg-surface-container border border-border rounded p-xs">
+                <div class="col-span-4 rounded bg-surface-low border border-gold/50 px-sm flex items-center font-mono text-mono-sm text-gold">Angin Gurun • Light Sweep</div>
+                <div class="col-span-3 rounded bg-surface-low border border-border px-sm flex items-center font-mono text-mono-sm text-on-surface-muted">Gema Pelataran</div>
+                <div class="col-span-2 rounded bg-surface-low border border-border px-sm flex items-center font-mono text-mono-sm text-on-surface-muted">Kertas</div>
+                <div class="col-span-3 rounded bg-surface-low border border-border px-sm flex items-center font-mono text-mono-sm text-on-surface-muted">Ambien Malam</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="ef18c2f3b54a157a===../../images/visual_desert_journey.jpg|||7f5f1764bff448a2===../../images/visual_historic_arch.jpg|||b9d50bcf8d39a392===../../images/visual_manuscript_light.jpg|||ba1e00a6ee4cd7fd===../../images/visual_night_sky.jpg">
+    const scenes = [
+      {
+        title: 'Adegan 01: Perjalanan Gurun (Simbolik)',
+        subtitle: 'Aset: Gurun_Dunes.blend + DebuCahaya.tsx',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrC_oYWEdaGgt8yLppmXNE6aZzH-7vSWXaJpRJ_55cOMd_kbQD62u2dNjXoEfAihmTh2dI3ioAam3l30eHCkQMsK5qtPJJorDbZjZFPl3aBeYpNZXo3iTobm9gN61ytZp2cMhfL0uQ-ume29QvDZBD8S8Uq5md0VIGQm12JRFvP1T7gWOxBnEbwxmrbGLzuJA7FmYsZbr4j2ill8_m-PccAzrceU3R3gdq2FgSmRCFRLrDJD6kh5uB4daxBZhCUW',
+        engine: 'Three.js + Remotion',
+        frame: 'F: 0068/0195',
+        motion: 'Kamera: Dolly In + Debu Volumetrik',
+        timecode: '00:02.3 / 00:06.5',
+        duration: '00:06.5'
+      },
+      {
+        title: 'Adegan 02: Pelataran Arsitektur Bersejarah',
+        subtitle: 'Aset: Kubah_Arch.blend (Blender Cycles)',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDbPgEHYVGk3eXZijcwpylYWnAv2yiSQcnLhNDF6i5H10k08LDcjXTwbmfAwEynHMpGbDDc45tzFA3RzGw1qY9bZiuQJrMWD1mjktkdezRz6aZwoaAS1KOVeFEDyXikNhj00dgMAnz-lV1RPLS21ENTZsnmQ_6zi-DKeVhcsJM-HxpdxKeAmkaZYc4Nxo396BUBPCDWAXtNUV92SpY_7rv67VUx4ONzwVEynOo1mPQ6a73Z508-5wmPEQ0OOy8',
+        engine: 'Blender 3D + Remotion',
+        frame: 'F: 0045/0150',
+        motion: 'Kamera: Orbit 3D Perlahan',
+        timecode: '00:01.5 / 00:05.0',
+        duration: '00:05.0'
+      },
+      {
+        title: 'Adegan 03: Manuskrip Ilmu Klasik',
+        subtitle: 'Aset: Mushaf_3D.glb + Cahaya Lentera',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDpBfKg5Llldag7V-T97YxZ4Waxb9odg3eR9Nw-SeWEIiXhaVXjP9YcG0ZcXp77Ejub444FyJOMQMlOenMrZCq-lGhZ9ggnCs-L1rIuvHr_HvrUlu7UKW06x_bbZ87zkCYixfkzV-EPLPRPbg8nZfCfEoY3XTkEOxdvFMy3JAPdep4wA-xynpM_X823rc4G6ffdrxreBnpunRHyyo8ukg_cacpeYRFC4X7LHmBpwFZvkjxHMXDibq-2GCXdJ1tcz9tR',
+        engine: 'Remotion 2.5D',
+        frame: 'F: 0054/0135',
+        motion: 'Kamera: Panning Kiri-Kanan',
+        timecode: '00:01.8 / 00:04.5',
+        duration: '00:04.5'
+      },
+      {
+        title: 'Adegan 04: Langit Malam Kontemplatif',
+        subtitle: 'Aset: Starfield.glsl (Three.js Shader)',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrB1PRcOke0B-o6COkA6OEaYXMFNVFPHWhaxKjWlzAxrxgetgSddrifQTttTT_Hx6y_Cxq5hSCoaolgj8vMN4bTFMf5GfDaHwGlOmYEklwXwNFmzhwrGSjKT8hHWkfz9Vozwih9E9QaCGB9NEPJn2WE5qjPrqImfUltAHpQWWjqlnLsNdPYmojN4Rvt_gTv7ZppxymNU03MXwBlfrDLw2Tc4rX_YIvD_h6zvJo3DotgMX005n31tJvLew28',
+        engine: 'Three.js Shader',
+        frame: 'F: 0081/0165',
+        motion: 'Kamera: Tilt Up Atmosferik',
+        timecode: '00:02.7 / 00:05.5',
+        duration: '00:05.5'
+      }
+    ];
+
+    function selectScene(idx) {
+      const s = scenes[idx];
+      if (!s) return;
+      document.getElementById('sceneTitle').textContent = s.title;
+      document.getElementById('sceneSubtitle').textContent = s.subtitle;
+      document.getElementById('scenePreviewImg').src = s.img;
+      document.getElementById('previewEngineTag').textContent = s.engine;
+      document.getElementById('previewFrameTag').textContent = s.frame;
+      document.getElementById('previewMotionLabel').textContent = s.motion;
+      document.getElementById('previewTimecode').textContent = s.timecode;
+      document.getElementById('inspDuration').value = s.duration;
+
+      document.querySelectorAll('.scene-btn').forEach((btn) => {
+        const active = Number(btn.dataset.sceneIdx) === idx;
+        btn.className = active
+          ? 'scene-btn p-sm rounded bg-surface-elevated border border-gold text-left flex gap-sm'
+          : 'scene-btn p-sm rounded bg-surface-container border border-border hover:border-border-strong text-left flex gap-sm';
+      });
+    }
+
+    function selectAsset(name, el) {
+      document.querySelectorAll('.asset-btn').forEach((b) => {
+        b.className = 'asset-btn px-sm py-xs rounded bg-surface-low border border-border text-left flex items-center justify-between';
+      });
+      el.className = 'asset-btn px-sm py-xs rounded bg-surface-elevated border border-gold text-left flex items-center justify-between';
+      document.getElementById('sceneSubtitle').textContent = 'Aset Aktif: ' + name;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan &amp; Manajemen API — Islamic AI Clipping Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101714',
+        'surface-low': '#151F1B',
+        'surface-container': '#1B2721',
+        'surface-elevated': '#202E27',
+        'on-surface': '#F1F5F2',
+        'on-surface-muted': '#9AA9A1',
+        'border': '#2B3A32',
+        'border-strong': '#3F4943',
+        'primary': '#237A59',
+        'on-primary': '#F1F5F2',
+        'primary-hover': '#318563',
+        'secondary': '#164E3A',
+        'on-secondary': '#F1F5F2',
+        'gold': '#C3A66B',
+        'on-gold': '#101714',
+        'gold-subtle': '#261A00',
+        'on-gold-subtle': '#E2C385',
+        'success': '#237A59',
+        'on-success': '#F1F5F2',
+        'warning': '#C3A66B',
+        'on-warning': '#101714',
+        'error': '#93000A',
+        'on-error': '#FFDAD6',
+        'error-text': '#FF897D',
+        'info': '#18503C',
+        'on-info': '#B6EFD3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-lg': ['26px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['20px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-[236px] shrink-0 bg-surface-low border-r border-border flex flex-col justify-between min-h-[1024px] select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[52px] px-md flex items-center justify-between border-b border-border">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[18px]">movie_filter</span></div>
+            <div class="flex flex-col"><span class="font-label text-label-md text-on-surface leading-none">Islamic AI Studio</span><span class="font-mono text-mono-sm text-on-surface-muted leading-none mt-xs">v2.4 Lokal</span></div>
+          </div>
+        </div>
+        <nav aria-label="Navigasi Utama" class="p-sm flex flex-col gap-md">
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">WORKSPACE</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-md">Dashboard</span></a></li>
+              <li><a href="../project-manager/ProjectManager.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-label text-label-md">Proyek</span></a></li>
+              <li><a href="../new-project/NewProjectWizard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">add_circle</span><span class="font-label text-label-md">Proyek Baru</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html#assets" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-label text-label-md">Pustaka Aset</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">PRODUKSI</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px]">manufacturing</span><span class="font-label text-label-md">Antrean Render</span></span><span class="px-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">2</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-gold uppercase tracking-wider">PROJECT WORKSPACE</p>
+            <div class="mx-sm mb-xs px-sm py-xs rounded bg-surface-container border border-border"><p class="font-label text-label-sm text-on-surface truncate">Tadabbur Al-Kahfi — Bag. 2</p></div>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">overview</span><span class="font-label text-label-md">Ringkasan</span></a></li>
+              <li><a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-label text-label-md">Sumber &amp; Analisis</span></a></li>
+              <li><a href="../clip-manager/ClipManager.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span class="font-label text-label-md">Manajer Klip</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">movie_edit</span><span class="font-label text-label-md">Editor Klip</span></a></li>
+              <li><a href="../dalil-review/DalilReview.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-label text-label-md">Tinjau Dalil</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span class="font-label text-label-md">Studio Visual</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html#subtitle" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">subtitles</span><span class="font-label text-label-md">Editor Subtitel</span></a></li>
+              <li><a href="../clip-editor/ClipEditor.html#audio" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-label text-label-md">Studio Audio</span></a></li>
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">publish</span><span class="font-label text-label-md">Ekspor</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">SISTEM</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#models" onclick="openSettingsTab(&#39;models&#39;)" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">memory</span><span class="font-label text-label-md">Model AI</span></a></li>
+              <li><a href="#api" onclick="openSettingsTab(&#39;api&#39;)" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">api</span><span class="font-label text-label-md">Manajemen API</span></a></li>
+              <li><a href="#storage" onclick="openSettingsTab(&#39;storage&#39;)" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">hard_drive</span><span class="font-label text-label-md">Penyimpanan</span></a></li>
+              <li><a href="#system" onclick="openSettingsTab(&#39;system&#39;)" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-label text-label-md">Monitor Sistem</span></a></li>
+              <li><a href="../settings/Settings.html" class="flex items-center gap-sm px-sm py-xs rounded bg-secondary text-on-secondary"><span class="material-symbols-outlined text-[18px] text-gold">settings</span><span class="font-label text-label-md">Pengaturan</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[52px] shrink-0 bg-surface-low border-b border-border px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="font-title text-title-md text-on-surface">Pengaturan &amp; Konfigurasi Sistem</span>
+          <span class="text-on-surface-muted">/</span>
+          <span class="text-body-sm text-on-surface-muted">Sistem / Pengaturan</span>
+        </div>
+        <button type="button" class="px-lg py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Simpan Semua Pengaturan</button>
+      </header>
+
+      <main class="flex-1 p-xl flex flex-col gap-lg max-w-5xl w-full">
+        <!-- Settings Tabs -->
+        <div role="tablist" aria-label="Tab Pengaturan" class="flex items-center gap-xs border-b border-border">
+          <button type="button" onclick="openSettingsTab(&#39;general&#39;)" id="stab-general" class="stab px-lg py-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Umum</button>
+          <button type="button" onclick="openSettingsTab(&#39;api&#39;)" id="stab-api" class="stab px-lg py-sm border-b-2 border-primary text-on-surface font-label text-label-lg">Manajemen API</button>
+          <button type="button" onclick="openSettingsTab(&#39;models&#39;)" id="stab-models" class="stab px-lg py-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Manajer Model AI</button>
+          <button type="button" onclick="openSettingsTab(&#39;storage&#39;)" id="stab-storage" class="stab px-lg py-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Penyimpanan</button>
+          <button type="button" onclick="openSettingsTab(&#39;system&#39;)" id="stab-system" class="stab px-lg py-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Sistem</button>
+        </div>
+
+        <!-- TAB: GENERAL -->
+        <section id="spanel-general" class="spanel hidden flex-col gap-lg bg-surface-container border border-border rounded-md p-xl">
+          <h2 class="font-headline text-headline-md text-on-surface">Preferensi Aplikasi Umum</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Bahasa Antarmuka</span><select class="rounded bg-surface-low border border-border px-md py-sm text-body-md"><option>Bahasa Indonesia (Default)</option><option>English</option></select></label>
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Tema Tampilan</span><select class="rounded bg-surface-low border border-border px-md py-sm text-body-md"><option>Cinematic Dark (Emerald &amp; Gold)</option></select></label>
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Interval Autosave</span><select class="rounded bg-surface-low border border-border px-md py-sm text-body-md"><option>Setiap 30 Detik</option><option>Setiap 1 Menit</option></select></label>
+            <div class="flex flex-col gap-xs"><span class="font-label text-label-md">Pintasan Keyboard</span><button type="button" class="px-md py-sm rounded bg-surface-low border border-border text-left text-body-md text-on-surface-muted">Lihat &amp; Ubah Pintasan (Ctrl+K)</button></div>
+          </div>
+        </section>
+
+        <!-- TAB: API MANAGEMENT -->
+        <section id="spanel-api" class="spanel flex flex-col gap-lg bg-surface-container border border-border rounded-md p-xl">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Manajemen Kredensial &amp; API</h2>
+              <p class="text-body-sm text-on-surface-muted">Kunci API disimpan terenkripsi menggunakan Windows Credential Manager lokal dan tidak pernah ditampilkan ulang.</p>
+            </div>
+            <span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm">Enkripsi Lokal Aktif</span>
+          </div>
+
+          <div class="bg-surface-low border border-border rounded p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <span class="font-title text-title-md text-on-surface">Geraikita TTS API (Narasi Pembuka)</span>
+                <p class="text-body-sm text-on-surface-muted">Status Koneksi: <span class="text-on-info font-medium">Siap Disambungkan</span> • Kredensial Tersimpan: <span class="font-mono text-mono-sm">Belum diisi</span></p>
+              </div>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-border font-label text-label-sm text-on-surface-muted">Belum Terhubung</span>
+            </div>
+            <div class="flex gap-sm">
+              <input id="geraikitaKey" type="password" value placeholder="Masukkan API Key" class="flex-1 rounded bg-surface-container border border-border px-md py-sm font-mono text-body-sm text-on-surface placeholder:text-on-surface-muted">
+              <button type="button" onclick="toggleKey(&#39;geraikitaKey&#39;)" class="px-md py-sm rounded bg-surface-elevated border border-border font-label text-label-sm">Tampilkan</button>
+              <button type="button" class="px-md py-sm rounded bg-primary text-on-primary font-label text-label-sm">Uji Koneksi</button>
+            </div>
+          </div>
+
+          <div class="bg-surface-low border border-border rounded p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <span class="font-title text-title-md text-on-surface">Penyedia LLM Cloud (Opsional)</span>
+                <p class="text-body-sm text-on-surface-muted">Status Koneksi: <span class="text-on-surface">Siaga (Prioritas Model Lokal)</span> • Kredensial Tersimpan: <span class="font-mono text-mono-sm">Kosong</span></p>
+              </div>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-border font-label text-label-sm text-on-surface-muted">Opsional</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+              <select class="rounded bg-surface-container border border-border px-md py-sm text-body-sm text-on-surface"><option>OpenAI Compatible</option><option>Anthropic</option><option>Google Gemini</option></select>
+              <input id="llmKey" type="password" value placeholder="Masukkan API Key" class="md:col-span-2 rounded bg-surface-container border border-border px-md py-sm font-mono text-body-sm text-on-surface placeholder:text-on-surface-muted">
+            </div>
+            <div class="flex justify-end gap-sm">
+              <button type="button" onclick="toggleKey(&#39;llmKey&#39;)" class="px-md py-xs rounded bg-surface-elevated border border-border font-label text-label-sm">Tampilkan / Sembunyikan</button>
+              <button type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm">Simpan Kredensial Aman</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: AI MODEL MANAGER -->
+        <section id="spanel-models" class="spanel hidden flex-col gap-lg bg-surface-container border border-border rounded-md p-xl">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Manajer Pipeline Model AI Lokal</h2>
+              <p class="text-body-sm text-on-surface-muted">Setiap tahap pemrosesan dipisahkan agar akselerasi sistem lokal (GPU/CPU) terdeteksi otomatis per modul.</p>
+            </div>
+            <span class="px-sm py-xs rounded bg-gold text-on-gold font-label text-label-sm">Data Demo • Contoh Profil</span>
+          </div>
+          <div class="flex flex-col divide-y divide-border bg-surface-low border border-border rounded">
+            <div class="p-md flex items-center justify-between gap-md">
+              <div><p class="font-title text-title-md text-on-surface">1. Pengenalan Ucapan (Speech Recognition)</p><p class="text-body-sm text-on-surface-muted">Whisper-Large-v3 • Akselerasi Terdeteksi: Otomatis (GPU/CPU)</p></div>
+              <span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm shrink-0">Siap</span>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div><p class="font-title text-title-md text-on-surface">2. Penyelarasan Kata (Word Alignment)</p><p class="text-body-sm text-on-surface-muted">Wav2Vec2 Forced Aligner • Timestamp presisi tingkat kata</p></div>
+              <span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm shrink-0">Siap</span>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div><p class="font-title text-title-md text-on-surface">3. Diarisasi Pembicara Audio (Speaker Diarization)</p><p class="text-body-sm text-on-surface-muted">PyAnnote Audio 3.1 • Segmentasi multi-pembicara lokal</p></div>
+              <span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm shrink-0">Siap</span>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div><p class="font-title text-title-md text-on-surface">4. Deteksi Wajah (Face Detection)</p><p class="text-body-sm text-on-surface-muted">RetinaFace ONNX • Deteksi kotak wajah &amp; batas aman 9:16</p></div>
+              <span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm shrink-0">Siap</span>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div><p class="font-title text-title-md text-on-surface">5. Pelacakan Wajah (Face Tracking)</p><p class="text-body-sm text-on-surface-muted">ByteTrack / DeepSORT • Pelacakan konsisten lintas frame</p></div>
+              <span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm shrink-0">Siap</span>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div><p class="font-title text-title-md text-on-surface">6. Pencocokan Pembicara Aktif Audio-Visual</p><p class="text-body-sm text-on-surface-muted">Active Speaker Detection (ASD) • Sinkronisasi gerak bibir &amp; suara</p></div>
+              <span class="px-sm py-xs rounded bg-info text-on-info font-label text-label-sm shrink-0">Terhubung</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: STORAGE -->
+        <section id="spanel-storage" class="spanel hidden flex-col gap-lg bg-surface-container border border-border rounded-md p-xl">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Direktori &amp; Penyimpanan Lokal</h2>
+            <button type="button" class="px-md py-xs rounded bg-error text-on-error font-label text-label-md">Bersihkan Cache</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Folder Proyek</span><input type="text" value="D:\Studio\Projects" class="rounded bg-surface-low border border-border px-md py-xs font-mono text-body-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Folder Aset</span><input type="text" value="D:\Studio\Assets" class="rounded bg-surface-low border border-border px-md py-xs font-mono text-body-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Folder Cache</span><input type="text" value="C:\Users\Studio\AppData\Local\IslamicAIClipping\Cache" class="rounded bg-surface-low border border-border px-md py-xs font-mono text-body-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface-muted">Folder Render</span><input type="text" value="D:\Studio\Output" class="rounded bg-surface-low border border-border px-md py-xs font-mono text-body-sm"></label>
+          </div>
+        </section>
+
+        <!-- TAB: SYSTEM -->
+        <section id="spanel-system" class="spanel hidden flex-col gap-lg bg-surface-container border border-border rounded-md p-xl">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Deteksi Perangkat Keras &amp; Akselerasi Lokal</h2>
+              <p class="text-body-sm text-on-surface-muted">Pada aplikasi produksi, spesifikasi CPU, RAM, GPU, dan encoder terisi otomatis dari sistem lokal.</p>
+            </div>
+            <span class="px-sm py-xs rounded bg-gold text-on-gold font-label text-label-sm">Data Demo • Contoh Sistem</span>
+          </div>
+          <div class="grid grid-cols-3 gap-md">
+            <div class="p-md rounded bg-surface-low border border-border"><span class="font-label text-label-sm text-on-surface-muted">CPU (Demo)</span><p class="font-title text-title-md">Deteksi Sistem Lokal</p></div>
+            <div class="p-md rounded bg-surface-low border border-border"><span class="font-label text-label-sm text-on-surface-muted">RAM (Demo)</span><p class="font-title text-title-md">Deteksi Sistem Lokal</p></div>
+            <div class="p-md rounded bg-surface-low border border-border"><span class="font-label text-label-sm text-on-surface-muted">GPU &amp; Akselerasi</span><p class="font-title text-title-md text-gold">Otomatis (CUDA / DirectML / CPU)</p></div>
+          </div>
+          <div class="p-md rounded bg-surface-low border border-border flex flex-col gap-xs">
+            <span class="font-label text-label-md">Status Dependensi &amp; Encoder Terdeteksi</span>
+            <p class="font-mono text-mono-sm text-on-surface-muted">FFmpeg 7.0 (Deteksi Encoder Otomatis: Hardware / x264) • Blender CLI: Terdeteksi • Python Runtime: Siap</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function openSettingsTab(tab) {
+      document.querySelectorAll('.spanel').forEach(p => { p.classList.add('hidden'); p.classList.remove('flex'); });
+      document.querySelectorAll('.stab').forEach(b => { b.className = 'stab px-lg py-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg'; });
+      document.getElementById('spanel-' + tab).classList.remove('hidden');
+      document.getElementById('spanel-' + tab).classList.add('flex');
+      document.getElementById('stab-' + tab).className = 'stab px-lg py-sm border-b-2 border-primary text-on-surface font-label text-label-lg';
+    }
+    function toggleKey(id) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+
+</body></html>

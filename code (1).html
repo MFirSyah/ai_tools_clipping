@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajer Proyek — Islamic AI Clipping Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101714',
+        'surface-low': '#151F1B',
+        'surface-container': '#1B2721',
+        'surface-elevated': '#202E27',
+        'on-surface': '#F1F5F2',
+        'on-surface-muted': '#9AA9A1',
+        'border': '#2B3A32',
+        'border-strong': '#3F4943',
+        'primary': '#237A59',
+        'on-primary': '#F1F5F2',
+        'primary-hover': '#318563',
+        'secondary': '#164E3A',
+        'on-secondary': '#F1F5F2',
+        'gold': '#C3A66B',
+        'on-gold': '#101714',
+        'gold-subtle': '#261A00',
+        'on-gold-subtle': '#E2C385',
+        'success': '#237A59',
+        'on-success': '#F1F5F2',
+        'warning': '#C3A66B',
+        'on-warning': '#101714',
+        'error': '#93000A',
+        'on-error': '#FFDAD6',
+        'error-text': '#FF897D',
+        'info': '#18503C',
+        'on-info': '#B6EFD3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-lg': ['26px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['20px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-[236px] shrink-0 bg-surface-low border-r border-border flex flex-col justify-between min-h-[1024px] select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[52px] px-md flex items-center justify-between border-b border-border">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-[18px]">movie_filter</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-none">Islamic AI Studio</span>
+              <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-on-surface-muted leading-none mt-xs">v2.4 Lokal</span>
+            </div>
+          </div>
+        </div>
+        <nav aria-label="Navigasi Utama" class="p-sm flex flex-col gap-md">
+          <div>
+            <p data-design-text-token="label-sm" class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">WORKSPACE</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]">dashboard</span><span data-design-text-token="label-md" class="font-label text-label-md">Dashboard</span></a></li>
+              <li><a href="../project-manager/ProjectManager.html" class="flex items-center gap-sm px-sm py-xs rounded bg-secondary text-on-secondary"><span class="material-symbols-outlined text-[18px] text-gold">folder_open</span><span data-design-text-token="label-md" class="font-label text-label-md">Proyek</span></a></li>
+              <li><a href="../new-project/NewProjectWizard.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]">add_circle</span><span data-design-text-token="label-md" class="font-label text-label-md">Proyek Baru</span></a></li>
+              <li><a href="../visual-studio/VisualStudio.html#assets" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]">perm_media</span><span data-design-text-token="label-md" class="font-label text-label-md">Pustaka Aset</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">PRODUKSI</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px]">manufacturing</span><span data-design-text-token="label-md" class="font-label text-label-md">Antrean Render</span></span><span class="px-xs rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">2</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">PROJECT WORKSPACE</p>
+            <div class="mx-sm px-sm py-sm rounded bg-surface-container border border-border flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Belum Ada Proyek Terbuka</span>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Klik &#34;Buka Proyek&#34; pada salah satu kartu untuk mengaktifkan workspace.</p>
+            </div>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="px-sm mb-xs font-label text-label-sm text-on-surface-muted uppercase tracking-wider">SISTEM</p>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../settings/Settings.html#models" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">memory</span><span data-design-text-token="label-md" class="font-label text-label-md">Model AI</span></a></li>
+              <li><a href="../settings/Settings.html#api" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">api</span><span data-design-text-token="label-md" class="font-label text-label-md">Manajemen API</span></a></li>
+              <li><a href="../settings/Settings.html#storage" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">hard_drive</span><span data-design-text-token="label-md" class="font-label text-label-md">Penyimpanan</span></a></li>
+              <li><a href="../settings/Settings.html#system" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">monitoring</span><span data-design-text-token="label-md" class="font-label text-label-md">Monitor Sistem</span></a></li>
+              <li><a href="../settings/Settings.html" class="flex items-center gap-sm px-sm py-xs rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">settings</span><span data-design-text-token="label-md" class="font-label text-label-md">Pengaturan</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[52px] shrink-0 bg-surface-low border-b border-border px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface whitespace-nowrap">Manajer Proyek Produksi</span>
+          <span class="text-on-surface-muted">/</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Workspace / Manajer Proyek</span>
+        </div>
+        <div class="flex items-center gap-lg shrink-0">
+          <div class="flex items-center gap-xs text-on-surface-muted">
+            <span class="material-symbols-outlined text-[16px] text-primary">cloud_done</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Tersimpan 14:05</span>
+          </div>
+          <div class="flex items-center gap-xs px-sm py-xs rounded bg-surface-container border border-border">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">AI Lokal &amp; Geraikita Aktif</span>
+          </div>
+          <button type="button" aria-label="Notifikasi" class="relative p-xs rounded hover:bg-surface-container text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-gold"></span>
+          </button>
+          <div class="flex items-center gap-sm pl-sm border-l border-border">
+            <div class="w-7 h-7 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-label text-label-sm">SD</div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Studio Dakwah</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-xl flex flex-col gap-lg">
+        <!-- Page Header & Primary Action -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Manajer Proyek Produksi</h1>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Kelola sumber kajian, arsip, duplikasi konfigurasi, dan status produksi klip.</p>
+          </div>
+          <a href="../new-project/NewProjectWizard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Proyek Baru</span>
+          </a>
+        </div>
+
+        <!-- Filter, Search, Sort & View Toggle Bar -->
+        <div class="bg-surface-container border border-border rounded-md p-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm flex-1 min-w-[280px]">
+            <div class="relative flex items-center flex-1 max-w-sm">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none">search</span>
+              <input id="projectSearch" type="search" placeholder="Cari judul kajian atau pembicara..." class="w-full rounded bg-surface-low border border-border pl-2xl pr-md py-xs text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <select id="categoryFilter" aria-label="Filter kategori" class="rounded bg-surface-low border border-border px-md py-xs text-body-sm text-on-surface focus:border-primary">
+              <option value="all">Semua Kategori</option>
+              <option value="Tafsir">Tafsir &amp; Tadabbur</option>
+              <option value="Sirah">Sirah &amp; Kisah</option>
+              <option value="Fiqih">Fiqih &amp; Tanya Jawab</option>
+              <option value="Keluarga">Nasihat &amp; Keluarga</option>
+            </select>
+            <select id="sortOrder" aria-label="Urutkan proyek" class="rounded bg-surface-low border border-border px-md py-xs text-body-sm text-on-surface focus:border-primary">
+              <option value="recent">Terakhir Diubah</option>
+              <option value="clips">Jumlah Klip Terbanyak</option>
+              <option value="duration">Durasi Terpanjang</option>
+            </select>
+          </div>
+
+          <div class="inline-flex items-center gap-xs bg-surface-low p-xs rounded border border-border" role="tablist" aria-label="Mode Tampilan">
+            <button id="btnGrid" type="button" onclick="setView(&#39;grid&#39;)" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]">grid_view</span>
+              <span>Grid</span>
+            </button>
+            <button id="btnList" type="button" onclick="setView(&#39;list&#39;)" class="inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]">view_list</span>
+              <span>Daftar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid View -->
+        <div id="gridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <!-- Card 1 -->
+          <article class="project-item bg-surface-container border border-border rounded-md overflow-hidden flex flex-col justify-between" data-category="Tafsir" data-title="Tadabbur Surah Al-Kahfi — Bagian 2">
+            <div>
+              <div class="relative h-40 bg-surface-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhkL3zb7M72D3IdK0jzqYOhkUaXOiCqvxfri8AT3Hd316hI3d-zkSCnjGzxrXdJQ0ASh23eHNG_cRt_f9G60IVTzr4ifA5RW6Bfwg_2ptobcB8oMp3O5P7wZj1tYMxxXmHtF3JdVhwjH1mE11TzrarAcZR2hsiFFR3B2MhV7-Bi03jgsMWqXdfOG4I4vLiEw0xo6Xxx0em3pjsdGviNL5T1jpgKr_wUS3LCaIANWod_sRvvfnpNT1M56b0cQ" alt="Tadabbur Surah Al-Kahfi" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded bg-success text-on-success font-label text-label-sm">Siap Edit</span>
+                <span class="absolute bottom-sm right-sm px-xs py-xs rounded bg-surface text-on-surface font-mono text-mono-sm tabular-nums border border-border">01:14:20</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between text-on-surface-muted">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">Tafsir &amp; Tadabbur</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">12 Klip</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tadabbur Surah Al-Kahfi — Bagian 2</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Diubah 12 menit lalu • 4K Sumber Lokal</p>
+              </div>
+            </div>
+            <footer class="px-md py-sm bg-surface-low border-t border-border flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" title="Duplikat Proyek" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+                <button type="button" title="Arsipkan" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+                <button type="button" title="Hapus Proyek" class="p-xs rounded text-on-surface-muted hover:text-error-text hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+              <a href="../ai-analysis/AiAnalysis.html" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Buka Proyek</a>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="project-item bg-surface-container border border-border rounded-md overflow-hidden flex flex-col justify-between" data-category="Sirah" data-title="Sirah Nabawiyah: Hijrah ke Madinah">
+            <div>
+              <div class="relative h-40 bg-surface-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsb4LyV_xMmqaTam_-6ig80QnpXua2I-RP470cHeI-b_BHnHWqz6YyH7cfR8VMRScHvI4QUzCl8n6MJ0Ty4t6yML0xBZ2xeZ5jGjKdpQPbm8tovvNxlM9bnYC2E8KIynVhCxlq__ociyjHbjDnF-Aeqvoihpm4T-VKdrgVVk4XdMwpLjcCgaQNfEItjTj49yWz-x6fU5NaQaTsj3Vq6JOjaMUvaTffUDi1kg90h-df36p5kKdb3aSlz7JTQSs" alt="Sirah Nabawiyah" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded bg-gold text-on-gold font-label text-label-sm">Tinjau Dalil</span>
+                <span class="absolute bottom-sm right-sm px-xs py-xs rounded bg-surface text-on-surface font-mono text-mono-sm tabular-nums border border-border">00:58:45</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between text-on-surface-muted">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">Sirah &amp; Kisah</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">9 Klip</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sirah Nabawiyah: Hijrah ke Madinah</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Diubah kemarin • YouTube Berizin</p>
+              </div>
+            </div>
+            <footer class="px-md py-sm bg-surface-low border-t border-border flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" title="Duplikat Proyek" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+                <button type="button" title="Arsipkan" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+                <button type="button" title="Hapus Proyek" class="p-xs rounded text-on-surface-muted hover:text-error-text hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+              <a href="../dalil-review/DalilReview.html" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Buka Proyek</a>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="project-item bg-surface-container border border-border rounded-md overflow-hidden flex flex-col justify-between" data-category="Fiqih" data-title="Fiqih Muamalah Kontemporer — Jual Beli Digital">
+            <div>
+              <div class="relative h-40 bg-surface-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTuIw1SpuenRqI3vfSDuois0-Xe6keZymwL7NPMnx5lhB7TPuXA71d4rQGmgdqA3O7BkJiT1czs1tJvukrXQxGwYxaJ03_SRuUr9JAB3QFF4jCN700qoIhJrINTLIDAa2gBjWLG-GMkNfEscsTxaDrdP_DS6ve6sy1JqHkNgo1NPL4YxWXyepptUJBCZGihg8cOgK0ja6oCJX1HtZ9i4rulBcBRxnbqwHa2doOaCQpi8Tssrx6oIbjrc6Waw" alt="Fiqih Muamalah" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded bg-info text-on-info font-label text-label-sm">Selesai Render</span>
+                <span class="absolute bottom-sm right-sm px-xs py-xs rounded bg-surface text-on-surface font-mono text-mono-sm tabular-nums border border-border">01:32:10</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between text-on-surface-muted">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">Fiqih &amp; Tanya Jawab</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">15 Klip</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fiqih Muamalah — Jual Beli Digital</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Diubah 3 hari lalu • 1080p MP4</p>
+              </div>
+            </div>
+            <footer class="px-md py-sm bg-surface-low border-t border-border flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" title="Duplikat Proyek" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+                <button type="button" title="Arsipkan" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+                <button type="button" title="Hapus Proyek" class="p-xs rounded text-on-surface-muted hover:text-error-text hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+              <a href="../clip-editor/ClipEditor.html" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Buka Proyek</a>
+            </footer>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="project-item bg-surface-container border border-border rounded-md overflow-hidden flex flex-col justify-between" data-category="Keluarga" data-title="Membangun Ketahanan Keluarga Qur&#39;ani">
+            <div>
+              <div class="relative h-40 bg-surface-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD79E20R32v9PR6b77fNnCIlGK4Bg0c2Caj-9FFT162ZdQzNghuBL0mrIvbuN8y_EyvT7x0HEYaEzm0gdJH9Ny2kl7DiBLaL-RhJjWl-aNw5bZvtUtjO13W5Pns5_eScmJjfrc0ppcpiWLGJIypDHrXvlS8KXCFzIoWgAurG5i6Ni3J8K7jeVvZetJR7aQtZek0xfT0K3K2UYiAOH0AAYUdKBv_yXp9uWtaPSys_d8MJ5BMzBmsFZniMflKIi-dngc" alt="Keluarga Qurani" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded bg-surface-elevated text-on-surface font-label text-label-sm border border-border">Draf</span>
+                <span class="absolute bottom-sm right-sm px-xs py-xs rounded bg-surface text-on-surface font-mono text-mono-sm tabular-nums border border-border">00:46:15</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between text-on-surface-muted">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold">Nasihat &amp; Keluarga</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">7 Klip</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Membangun Ketahanan Keluarga Qur&#39;ani</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Diubah 5 hari lalu • Studio Audio</p>
+              </div>
+            </div>
+            <footer class="px-md py-sm bg-surface-low border-t border-border flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" title="Duplikat Proyek" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+                <button type="button" title="Arsipkan" class="p-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+                <button type="button" title="Hapus Proyek" class="p-xs rounded text-on-surface-muted hover:text-error-text hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+              <a href="../ai-analysis/AiAnalysis.html" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Buka Proyek</a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- List View (Hidden by default) -->
+        <div id="listView" class="hidden bg-surface-container border border-border rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-low border-b border-border text-on-surface-muted">
+                <th class="py-sm px-md font-label text-label-sm">Proyek</th>
+                <th class="py-sm px-md font-label text-label-sm">Kategori</th>
+                <th class="py-sm px-md font-label text-label-sm">Durasi</th>
+                <th class="py-sm px-md font-label text-label-sm">Klip</th>
+                <th class="py-sm px-md font-label text-label-sm">Status</th>
+                <th class="py-sm px-md font-label text-label-sm">Diubah</th>
+                <th class="py-sm px-md font-label text-label-sm text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="hover:bg-surface-elevated">
+                <td class="py-sm px-md font-title text-title-md text-on-surface">Tadabbur Surah Al-Kahfi — Bagian 2</td>
+                <td class="py-sm px-md text-body-sm text-gold">Tafsir &amp; Tadabbur</td>
+                <td class="py-sm px-md font-mono text-mono-sm tabular-nums">01:14:20</td>
+                <td class="py-sm px-md font-mono text-mono-sm tabular-nums">12</td>
+                <td class="py-sm px-md"><span class="px-sm py-xs rounded bg-success text-on-success font-label text-label-sm">Siap Edit</span></td>
+                <td class="py-sm px-md text-body-sm text-on-surface-muted">12 menit lalu</td>
+                <td class="py-sm px-md text-right"><a href="../ai-analysis/AiAnalysis.html" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm">Buka</a></td>
+              </tr>
+              <tr class="hover:bg-surface-elevated">
+                <td class="py-sm px-md font-title text-title-md text-on-surface">Sirah Nabawiyah: Hijrah ke Madinah</td>
+                <td class="py-sm px-md text-body-sm text-gold">Sirah &amp; Kisah</td>
+                <td class="py-sm px-md font-mono text-mono-sm tabular-nums">00:58:45</td>
+                <td class="py-sm px-md font-mono text-mono-sm tabular-nums">9</td>
+                <td class="py-sm px-md"><span class="px-sm py-xs rounded bg-gold text-on-gold font-label text-label-sm">Tinjau Dalil</span></td>
+                <td class="py-sm px-md text-body-sm text-on-surface-muted">Kemarin</td>
+                <td class="py-sm px-md text-right"><a href="../dalil-review/DalilReview.html" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm">Buka</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function setView(mode) {
+      const grid = document.getElementById('gridView');
+      const list = document.getElementById('listView');
+      const btnGrid = document.getElementById('btnGrid');
+      const btnList = document.getElementById('btnList');
+      if (mode === 'grid') {
+        grid.classList.remove('hidden');
+        list.classList.add('hidden');
+        btnGrid.className = 'inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary font-label text-label-md';
+        btnList.className = 'inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-md';
+      } else {
+        grid.classList.add('hidden');
+        list.classList.remove('hidden');
+        btnList.className = 'inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary font-label text-label-md';
+        btnGrid.className = 'inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-md';
+      }
+    }
+    document.getElementById('projectSearch').addEventListener('input', filterProjects);
+    document.getElementById('categoryFilter').addEventListener('change', filterProjects);
+    function filterProjects() {
+      const q = document.getElementById('projectSearch').value.toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      document.querySelectorAll('.project-item').forEach(el => {
+        const title = el.dataset.title.toLowerCase();
+        const c = el.dataset.category;
+        const match = title.includes(q) && (cat === 'all' || c === cat);
+        el.classList.toggle('hidden', !match);
+      });
+    }
+  </script>
+
+
+</body></html>
